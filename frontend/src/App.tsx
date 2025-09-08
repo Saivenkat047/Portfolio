@@ -12,64 +12,340 @@ import { fallback } from './data/fallback'
 export default function App() {
   const [data, setData] = useState<any>(fallback)
 
-  useEffect(() => {
-    fetch('http://localhost:8080/api/profile')
-      .then(r => r.ok ? r.json() : Promise.reject())
-      .then(setData)
-      .catch(() => setData(fallback))
-  }, [])
+  // useEffect(() => {
+  //   fetch('http://localhost:8080/api/profile')
+  //     .then(r => r.ok ? r.json() : Promise.reject())
+  //     .then(setData)
+  //     .catch(() => setData(fallback))
+  // }, [])
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-zinc-950 via-zinc-950 to-zinc-900 text-zinc-50">
+    <div className="min-h-screen w-full bg-gradient-to-b from-zinc-950 via-zinc-950 to-zinc-900 text-zinc-50">
       <Header />
-      <main>
-        <Hero name={data.name} title={data.title} location={data.location} links={data.links} />
+            {/* Floating Code Elements */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        {/* Terminal Windows */}
+        <div className="absolute top-20 left-10 w-64 h-40 glass rounded-lg animate-float opacity-70" style={{animationDelay: '0s'}}>
+          <div className="p-3">
+            <div className="flex gap-2 mb-2">
+              <div className="w-3 h-3 rounded-full bg-red-500"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+              <div className="w-3 h-3 rounded-full bg-green-500"></div>
+            </div>
+            <div className="text-xs font-mono text-primary">
+              <div>$ npm start</div>
+              <div className="text-muted-foreground">Starting development server...</div>
+              <div className="text-primary animate-pulse">▊</div>
+            </div>
+          </div>
+        </div>
 
-        <Section id="about" title="About">
-          <p className="max-w-3xl py-4 text-zinc-300 leading-relaxed">{data.summary}</p>
+        {/* Code Snippet */}
+        <div className="absolute top-1/2 right-10 w-80 h-32 glass rounded-lg animate-float opacity-60" style={{animationDelay: '2s'}}>
+          <div className="p-4">
+              <div className="text-xs font-mono">
+                <div className="text-purple-400">const</div>
+                <div className="text-blue-400 ml-2">developer = () =&gt; &#123;</div>
+                <div className="text-primary ml-4">return 'awesome code';</div>
+                <div className="text-blue-400">&#125;</div>
+              </div>
+          </div>
+        </div>
+
+        {/* Binary Stream */}
+        <div className="absolute bottom-32 left-1/3 w-48 h-64 opacity-40" style={{animationDelay: '4s'}}>
+          <div className="text-xs font-mono text-primary/60 animate-slide-up leading-relaxed">
+            10110101<br/>01001010<br/>11010011<br/>00110110<br/>
+            10101101<br/>01110100<br/>11001010<br/>00011101<br/>
+            10110101<br/>01001010<br/>11010011<br/>00110110
+          </div>
+        </div>
+
+        {/* Floating Brackets */}
+        <div className="absolute top-1/3 left-1/3 text-6xl text-primary/30 animate-float font-mono" style={{animationDelay: '1s'}}>{'{'}</div>
+        <div className="absolute bottom-1/3 right-1/3 text-6xl text-secondary/30 animate-float font-mono" style={{animationDelay: '3s'}}>{'}'}</div>
+
+        {/* Git Commands */}
+        <div className="absolute bottom-20 right-20 w-56 h-24 glass rounded-lg animate-float opacity-50" style={{animationDelay: '5s'}}>
+          <div className="p-3">
+            <div className="text-xs font-mono text-primary">
+              <div>$ git commit -m "feat: new feature"</div>
+              <div className="text-muted-foreground">[main abc1234] feat: new feature</div>
+            </div>
+          </div>
+        </div>
+
+        {/* API Response */}
+        <div className="absolute top-40 right-1/4 w-72 h-36 glass rounded-lg animate-float opacity-60" style={{animationDelay: '6s'}}>
+          <div className="p-3">
+            <div className="text-xs font-mono">
+              <div className="text-green-400">200 OK</div>
+              <div className="text-blue-400">{'{'}</div>
+              <div className="text-yellow-400 ml-2">"status": "success",</div>
+              <div className="text-yellow-400 ml-2">"data": "response"</div>
+              <div className="text-blue-400">{'}'}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <main className='backdrop-blur-[1px]'>
+        <Hero id="hero" name={data.name} title={data.title} location={data.location} links={data.links} />
+
+      <section id="about" className="py-24 px-6">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-4xl md:text-6xl font-bold text-center mb-16 text-gradient-secondary animate-slide-up">
+            About Me
+          </h2>
+          
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="glass-card animate-slide-up hover-lift">
+              <h3 className="text-2xl font-semibold mb-6 text-primary">Who I Am</h3>
+              <p className="text-lg leading-relaxed text-muted-foreground mb-6">
+                I'm a passionate full-stack developer with over 5 years of experience building 
+                scalable web applications. My expertise spans modern JavaScript frameworks, 
+                cloud technologies, and emerging AI integrations.
+              </p>
+              <p className="text-lg leading-relaxed text-muted-foreground">
+                When I'm not coding, you'll find me exploring the latest in quantum computing, 
+                contributing to open-source projects, or mentoring aspiring developers.
+              </p>
+            </div>
+
+            <div className="glass-card animate-slide-up hover-lift">
+              <h3 className="text-2xl font-semibold mb-6 text-secondary">Tech Stack</h3>
+              <div className="grid grid-cols-3 gap-3">
+                {data.skills.map((skill, index) => <div key={skill} className="glass rounded-lg p-3 text-center text-sm font-medium glow-primary transition-all duration-300 hover:scale-105" style={{
+                animationDelay: `${index * 0.1}s`
+              }}>
+                    {skill}
+                  </div>)}
+              </div>
+            </div>
+          </div>
+          </div>
+          </section>
+        <section id='experience' className="py-24 px-6">
+          <div className="max-w-6xl mx-auto">
+          <div className="mt-20">
+            <h3 className="text-3xl font-bold text-center mb-12 text-accent">Experience</h3>
+            <div className="space-y-8">
+{data.experience.map((exp, index) => (
+  <ExperienceCard key={index} e={exp} index={index} />
+))}
+
+            </div>
+          </div>
+          </div>
+      </section>
+
+      <section id="projects" className="py-24 px-6 bg-card/50">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-4xl md:text-6xl font-bold text-center mb-16 text-gradient-primary animate-slide-up">
+            Featured Projects
+          </h2>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {data.projects.map((project, index) => <div key={project.id} className="glass-card hover-lift animate-slide-up overflow-hidden group" style={{
+            animationDelay: `${index * 0.2}s`
+          }}>
+                <div className="relative overflow-hidden">
+                  <img src={project.image} alt={project.name} className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </div>
+                
+                <div className="p-6">
+                  <h3 className="text-xl font-semibold mb-3 text-foreground">{project.name}</h3>
+                  <p className="text-muted-foreground mb-4 leading-relaxed">{project.description}</p>
+                  
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {project.tech.map(tech => <span key={tech} className="px-3 py-1 text-xs font-medium glass rounded-full glow-secondary">
+                        {tech}
+                      </span>)}
+                  </div>
+                  
+                  <a href={project.link} className="inline-flex items-center text-primary font-medium hover:text-secondary transition-colors duration-300">
+                    View Project →
+                  </a>
+                </div>
+              </div>)}
+          </div>
+        </div>
+      </section>
+        {/* <div className="absolute -bottom-2 left-0 right-0 h-0.5 bg-primary rounded-full animate-fade-in" /> */}
+              {/* Resume Section */}
+      <section id="resume" className="py-24 px-6 bg-card/30">
+        <div className="max-w-6xl mx-auto text-center">
+          <h2 className="text-4xl md:text-6xl font-bold mb-12 text-gradient-primary animate-slide-up">
+            Resume
+          </h2>
+          
+          <div className="glass-card animate-slide-up hover-lift mb-12">
+            <h3 className="text-2xl font-semibold mb-8 text-foreground">Key Highlights</h3>
+            <div className="grid md:grid-cols-2 gap-8 text-left">
+              <div>
+                <h4 className="text-lg font-semibold mb-4 text-primary">Technical Expertise</h4>
+                <ul className="space-y-2 text-muted-foreground">
+                  <li>• 1+ years in full-stack development</li>
+                  <li>• Expert in React, Node.js, and TypeScript</li>
+                  <li>• Cloud architecture with AWS and Azure</li>
+                  <li>• AI/ML integration and deployment</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="text-lg font-semibold mb-4 text-secondary">Achievements</h4>
+                <ul className="space-y-2 text-muted-foreground">
+                  <li>• Led 4+ successful project deliveries</li>
+                  <li>• Improved app performance by 40%</li>
+                  <li>• Mentored 15+ junior developers</li>
+                  <li>• Open source contributor (50+ PRs)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
           <a
   href="/Sai_Venkat_1y.pdf"
   download
-  className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-sm"
+  className="glass-button text-lg px-8 py-4 font-semibold border border-zinc-600"
 >
   Download Resume
 </a>
-        </Section>
 
-        <Section id="skills" title="Skills">
-          <div className="space-y-6">
-            {data.skills.map((s: any, i: number) => (
-              <div key={i}>
-                <h3 className="text-lg font-medium mb-2">{s.category}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {s.items.map((it: string, j: number) => <SkillPill key={j} text={it} />)}
+        </div>
+
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-24 px-6">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-4xl md:text-6xl font-bold text-center mb-16 text-gradient-secondary animate-slide-up">
+            Get In Touch
+          </h2>
+          
+          <div className="grid md:grid-cols-2 gap-12">
+            <div className="glass-card animate-slide-up">
+              <h3 className="text-2xl font-semibold mb-6 text-foreground">Let's Connect</h3>
+              <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+                Ready to bring your next project to life? I'm always interested in 
+                discussing new opportunities and innovative challenges.
+              </p>
+              
+              <div className="space-y-6">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 glass rounded-full flex items-center justify-center glow-primary">
+                    📧
+                  </div>
+                  <div>
+                    <p className="font-medium text-foreground">Email</p>
+                    <p className="text-muted-foreground">saivenkatasatishpilla@email.com</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 glass rounded-full flex items-center justify-center glow-secondary">
+                    💼
+                  </div>
+                  <div>
+                    <p className="font-medium text-foreground">LinkedIn</p>
+                    <p className="text-muted-foreground">linkedin.com/in/sai-venkata-satish-pilla</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 glass rounded-full flex items-center justify-center glow-accent">
+                    🐙
+                  </div>
+                  <div>
+                    <p className="font-medium text-foreground">GitHub</p>
+                    <p className="text-muted-foreground">github.com/Saivenkat047</p>
+                  </div>
                 </div>
               </div>
-            ))}
-          </div>
-        </Section>
+            </div>
+<form className="glass-card animate-slide-up space-y-6">
+  <h3 className="text-2xl font-semibold mb-6 text-foreground">Send Message</h3>
 
-        <Section id="experience" title="Experience">
-          <div className="grid md:grid-cols-2 gap-6">
-            {data.experience.map((e: any, i: number) => <ExperienceCard key={i} e={e} />)}
-          </div>
-        </Section>
+  {/* Name Input */}
+  <div>
+    <input
+      type="text"
+      name="name"
+      placeholder="Your Name"
+      className="glass w-full border border-primary/30 focus:border-primary/60 rounded-md p-3 transition-colors duration-300"
+    />
+  </div>
 
-        <Section id="projects" title="Projects">
-          <div className="grid md:grid-cols-2 gap-6">
-            {data.projects.map((p: any, i: number) => <ProjectCard key={i} p={p} />)}
-          </div>
-        </Section>
+  {/* Email Input */}
+  <div>
+    <input
+      type="email"
+      name="email"
+      placeholder="Your Email"
+      className="glass w-full border border-primary/30 focus:border-primary/60 rounded-md p-3 transition-colors duration-300"
+    />
+  </div>
 
-        <Section id="contact" title="Contact">
-          <div className="space-y-2 text-zinc-300">
-            <div>Email: <a className="underline" href={`mailto:${data.email}`}>{data.email}</a></div>
-            <div>Phone: <a className="underline" href={`tel:${data.phone}`}>{data.phone}</a></div>
-            <div>Location: {data.location}</div>
+  {/* Message Textarea */}
+  <div>
+    <textarea
+      name="message"
+      placeholder="Your Message"
+      rows={5}
+      className="glass w-full border border-primary/30 focus:border-primary/60 rounded-md p-3 transition-colors duration-300 resize-none"
+    />
+  </div>
+
+  {/* Submit Button */}
+  <button
+    type="submit"
+    className="glass-button w-full text-lg py-3 font-semibold"
+  >
+    Send Message
+  </button>
+</form>
+
           </div>
-        </Section>
+        </div>
+      </section>
+
+            <footer className="py-12 px-6 bg-card/50 border-t border-border/50 border-sky-950">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-8">
+            <div className="text-center md:text-left">
+              <h3 className="font-bold text-gradient-primary mb-2 text-xl">Sai Venkata Satish Pilla</h3>
+              <p className="text-muted-foreground">Software Developer</p>
+            </div>
+            
+            <div className="flex items-center gap-6">
+              <a href={data.links.github} className="w-12 h-12 glass rounded-full flex items-center justify-center hover-lift glow-primary transition-all duration-300">
+                🐦
+              </a>
+              <a href={data.links.linkedin} className="w-12 h-12 glass rounded-full flex items-center justify-center hover-lift glow-secondary transition-all duration-300">
+                💼
+              </a>
+              <a href={data.links.leetcode} className="w-12 h-12 glass rounded-full flex items-center justify-center hover-lift glow-accent transition-all duration-300">
+                🐙
+              </a>
+            </div>
+          </div>
+          
+          <div className="mt-8 pt-8 border-t border-border/30 text-center border-blue-950">
+            <p className="text-muted-foreground">© 2024 Sai Venkata Satish Pilla. All rights reserved. Built with passion and cutting-edge tech.</p>
+          </div>
+        </div>
+      </footer>
       </main>
-      <Footer />
     </div>
+// <>
+// <div className="animate-float glass">Floating + rotating</div>
+
+// <div className="animate-slide-up">Slide up on mount</div>
+
+// <div className="animate-glow-pulse">Pulsing glow</div>
+
+// <div className="bg-gradient-to-r from-blue-500 to-purple-500 bg-[length:200%_200%] animate-gradient-shift">
+//  Shifting background
+// </div>
+
+// </>
   )
 }
