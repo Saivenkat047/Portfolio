@@ -35,10 +35,12 @@ export default function Hero({
         {name}
       </motion.h1>
 
-      <p className="mt-3 text-lg text-zinc-300">
-        {title} • {location}
+      <p className="mt-4 text-2xl text-blue-800">
+        {title}
       </p>
-
+      <p className="text-xl mt-4 text-gray-600 max-w-2xl leading-relaxed">
+            Innovating the web of tomorrow with forward-looking technology and fresh ideas
+          </p>
       {/* <div className="mt-5 flex gap-4 text-sm flex-wrap">
         {links.map((l, i) => (
           <a
@@ -55,7 +57,8 @@ export default function Hero({
 
       <button
         onClick={scrollToProjects}
-        className="mt-8 px-6 py-2 bg-zinc-800 text-white rounded hover:bg-zinc-700 transition"
+        className="glass-button mt-8 px-6 py-2 bg-zinc-800 text-white rounded hover:bg-zinc-700 transition"
+    // className="glass-button w-full text-lg py-3 font-semibold"
       >
         View My Work
       </button>

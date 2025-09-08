@@ -8,6 +8,7 @@ import ExperienceCard from './components/ExperienceCard'
 import ProjectCard from './components/ProjectCard'
 import Footer from './components/Footer'
 import { fallback } from './data/fallback'
+import ContactForm from './components/ContactForm'
 
 export default function App() {
   const [data, setData] = useState<any>(fallback)
@@ -101,14 +102,16 @@ export default function App() {
             <div className="glass-card animate-slide-up hover-lift">
               <h3 className="text-2xl font-semibold mb-6 text-primary">Who I Am</h3>
               <p className="text-lg leading-relaxed text-muted-foreground mb-6">
-                I'm a passionate full-stack developer with over 5 years of experience building 
-                scalable web applications. My expertise spans modern JavaScript frameworks, 
-                cloud technologies, and emerging AI integrations.
-              </p>
-              <p className="text-lg leading-relaxed text-muted-foreground">
-                When I'm not coding, you'll find me exploring the latest in quantum computing, 
-                contributing to open-source projects, or mentoring aspiring developers.
-              </p>
+  I'm a passionate software engineer with over one year of hands-on experience 
+  developing scalable applications. My expertise includes React, React Native, 
+  backend integration, and modern JavaScript frameworks.
+</p>
+<p className="text-lg leading-relaxed text-muted-foreground">
+  When I’m not coding, you’ll find me exploring new tools and frameworks, 
+  contributing to innovative projects, or enhancing my skills in testing 
+  and full-stack development.
+</p>
+
             </div>
 
             <div className="glass-card animate-slide-up hover-lift">
@@ -126,8 +129,10 @@ export default function App() {
           </section>
         <section id='experience' className="py-24 px-6">
           <div className="max-w-6xl mx-auto">
-          <div className="mt-20">
-            <h3 className="text-3xl font-bold text-center mb-12 text-accent">Experience</h3>
+          <div className="">
+          <h2 className="text-4xl md:text-6xl font-bold text-center mb-16 text-gradient-primary animate-slide-up">
+          Experience
+          </h2>
             <div className="space-y-8">
 {data.experience.map((exp, index) => (
   <ExperienceCard key={index} e={exp} index={index} />
@@ -140,7 +145,7 @@ export default function App() {
 
       <section id="projects" className="py-24 px-6 bg-card/50">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-6xl font-bold text-center mb-16 text-gradient-primary animate-slide-up">
+          <h2 className="text-4xl md:text-6xl font-bold text-center mb-16 text-gradient-secondary animate-slide-up">
             Featured Projects
           </h2>
           
@@ -149,8 +154,8 @@ export default function App() {
             animationDelay: `${index * 0.2}s`
           }}>
                 <div className="relative overflow-hidden">
-                  <img src={project.image} alt={project.name} className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <img src={project.img} alt={project.name} className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
                 
                 <div className="p-6">
@@ -185,19 +190,19 @@ export default function App() {
               <div>
                 <h4 className="text-lg font-semibold mb-4 text-primary">Technical Expertise</h4>
                 <ul className="space-y-2 text-muted-foreground">
-                  <li>• 1+ years in full-stack development</li>
-                  <li>• Expert in React, Node.js, and TypeScript</li>
-                  <li>• Cloud architecture with AWS and Azure</li>
-                  <li>• AI/ML integration and deployment</li>
+    <li>• 1+ years of experience in web and mobile development</li>
+    <li>• Skilled in React, React Native, Java, and SQL</li>
+    <li>• Experience with REST APIs, OAuth, and authentication</li>
+    <li>• Skilled in Java backend development using Spring framework</li>
                 </ul>
               </div>
               <div>
                 <h4 className="text-lg font-semibold mb-4 text-secondary">Achievements</h4>
                 <ul className="space-y-2 text-muted-foreground">
-                  <li>• Led 4+ successful project deliveries</li>
-                  <li>• Improved app performance by 40%</li>
-                  <li>• Mentored 15+ junior developers</li>
-                  <li>• Open source contributor (50+ PRs)</li>
+    <li>• Developed financial data apps for U.S.-based companies</li>
+    <li>• Delivered responsive, chart-driven UI with real-time news</li>
+    <li>• Contributed to production-ready projects at Mantra & La Trandasys</li>
+    <li>• Completed certifications in Java and DSA problem-solving</li>
                 </ul>
               </div>
             </div>
@@ -261,78 +266,13 @@ export default function App() {
                 </div>
               </div>
             </div>
-<form className="glass-card animate-slide-up space-y-6">
-  <h3 className="text-2xl font-semibold mb-6 text-foreground">Send Message</h3>
-
-  {/* Name Input */}
-  <div>
-    <input
-      type="text"
-      name="name"
-      placeholder="Your Name"
-      className="glass w-full border border-primary/30 focus:border-primary/60 rounded-md p-3 transition-colors duration-300"
-    />
-  </div>
-
-  {/* Email Input */}
-  <div>
-    <input
-      type="email"
-      name="email"
-      placeholder="Your Email"
-      className="glass w-full border border-primary/30 focus:border-primary/60 rounded-md p-3 transition-colors duration-300"
-    />
-  </div>
-
-  {/* Message Textarea */}
-  <div>
-    <textarea
-      name="message"
-      placeholder="Your Message"
-      rows={5}
-      className="glass w-full border border-primary/30 focus:border-primary/60 rounded-md p-3 transition-colors duration-300 resize-none"
-    />
-  </div>
-
-  {/* Submit Button */}
-  <button
-    type="submit"
-    className="glass-button w-full text-lg py-3 font-semibold"
-  >
-    Send Message
-  </button>
-</form>
+<ContactForm/>
 
           </div>
         </div>
       </section>
 
-            <footer className="py-12 px-6 bg-card/50 border-t border-border/50 border-sky-950">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-8">
-            <div className="text-center md:text-left">
-              <h3 className="font-bold text-gradient-primary mb-2 text-xl">Sai Venkata Satish Pilla</h3>
-              <p className="text-muted-foreground">Software Developer</p>
-            </div>
-            
-            <div className="flex items-center gap-6">
-              <a href={data.links.github} className="w-12 h-12 glass rounded-full flex items-center justify-center hover-lift glow-primary transition-all duration-300">
-                🐦
-              </a>
-              <a href={data.links.linkedin} className="w-12 h-12 glass rounded-full flex items-center justify-center hover-lift glow-secondary transition-all duration-300">
-                💼
-              </a>
-              <a href={data.links.leetcode} className="w-12 h-12 glass rounded-full flex items-center justify-center hover-lift glow-accent transition-all duration-300">
-                🐙
-              </a>
-            </div>
-          </div>
-          
-          <div className="mt-8 pt-8 border-t border-border/30 text-center border-blue-950">
-            <p className="text-muted-foreground">© 2024 Sai Venkata Satish Pilla. All rights reserved. Built with passion and cutting-edge tech.</p>
-          </div>
-        </div>
-      </footer>
+<Footer/>
       </main>
     </div>
 // <>

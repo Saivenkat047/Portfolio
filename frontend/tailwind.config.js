@@ -8,7 +8,7 @@ export default {
     extend: {
       colors: {
         primary: "#6366f1",   // indigo
-        secondary: "#fdc8e3ff", // pink
+        secondary: "#ec4899", // pink
         accent: "#22d3ee",    // cyan
         muted: "#a1a1aa",
       },

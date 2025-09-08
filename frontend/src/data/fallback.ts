@@ -1,6 +1,10 @@
+import project1 from "../assets/BusBooking.png";
+import project2 from "../assets/NewsApp.png";
+import project3 from "../assets/MovieSearch.png";
+
 export const fallback = {
   name: 'Sai Venkata Satish Pilla',
-  title: 'Software Developer (React / React Native)',
+  title: 'Software Developer',
   email: 'saivenkatasatishpilla@gmail.com',
   phone: '+91 9014924945',
   location: 'Hyderabad, India',
@@ -44,6 +48,7 @@ export const fallback = {
       tech: ["JavaScript", "TailwindCSS", "MySQL", "Spring Boot"],
       link: 'https://bee-bus.vercel.app/',
       description: 'Seat selection, booking and payments',
+      img: project1,
     },
     {
     id: 2,
@@ -51,6 +56,15 @@ export const fallback = {
       tech: ["React.js", "REST API"],
       link: 'https://news-app-peach-two.vercel.app/',
       description: 'Real-time news app focused on speed and accessibility',
+      img: project2,
+    },
+    {
+    id: 3,
+      name: 'Movie Search',
+      tech: ["Vue.js", "JavaScript"],
+      link: 'https://searchmovies6464.netlify.app/',
+      description: 'A movie search app built with Vue.js and JavaScript, allowing users to find movies quickly and easily',
+      img: project3,
     },
   ],
   links: {
